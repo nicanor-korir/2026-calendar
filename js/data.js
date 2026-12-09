@@ -526,7 +526,7 @@ const EVENTS_DATA = {
         website: "https://www.developpp.de/"
       },
       datesTBD: true,
-      datesCheckedAt: "2026-12-08"
+      datesCheckedAt: "2026-12-09"
     },
 {
       id: "ijcai",
@@ -2544,7 +2544,7 @@ const EVENTS_DATA = {
         website: "https://aws.amazon.com/ai/aileague"
       },
       datesTBD: true,
-      datesCheckedAt: "2026-12-08"
+      datesCheckedAt: "2026-12-09"
     },
 {
       id: "algolia-agent-studio",
@@ -15176,7 +15176,7 @@ const EVENTS_DATA = {
       },
       datesTBD: false,
       datesResolvedFrom: "wikicfp",
-      datesCheckedAt: "2026-12-08"
+      datesCheckedAt: "2026-12-09"
     },
 {
       id: "wikicfp-nlai-2026---7th-international-conference-on-nlp--a",
