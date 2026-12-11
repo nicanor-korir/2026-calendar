@@ -5,10 +5,10 @@ const EVENTS_DATA = {
   meta: {
     title: "2026 Tech Events Calendar",
     subtitle: "Your curated roadmap to impactful AI, Robotics & Startup events in 2026",
-    totalEvents: 20,
+    totalEvents: 17,
     totalPrizes: "$2M+",
-    berlinEvents: 1,
-    cfpCount: 16
+    berlinEvents: 0,
+    cfpCount: 15
   },
 
   // Filter definitions for each page
@@ -526,7 +526,7 @@ const EVENTS_DATA = {
         website: "https://www.developpp.de/"
       },
       datesTBD: true,
-      datesCheckedAt: "2026-12-08"
+      datesCheckedAt: "2026-12-11"
     },
 {
       id: "ijcai",
@@ -1273,7 +1273,8 @@ const EVENTS_DATA = {
         website: "https://reactday.berlin/"
       },
       datesTBD: false,
-      datesCheckedAt: "2026-08-31"
+      datesCheckedAt: "2026-08-31",
+      isArchived: true
     },
 {
       id: "jsnation",
@@ -1900,7 +1901,8 @@ const EVENTS_DATA = {
       links: {
         register: "https://www.blackhat.com/eu-26/",
         website: "https://www.blackhat.com/eu-26/"
-      }
+      },
+      isArchived: true
     },
 {
       id: "web-summit",
@@ -2544,7 +2546,7 @@ const EVENTS_DATA = {
         website: "https://aws.amazon.com/ai/aileague"
       },
       datesTBD: true,
-      datesCheckedAt: "2026-12-08"
+      datesCheckedAt: "2026-12-11"
     },
 {
       id: "algolia-agent-studio",
@@ -15176,7 +15178,7 @@ const EVENTS_DATA = {
       },
       datesTBD: false,
       datesResolvedFrom: "wikicfp",
-      datesCheckedAt: "2026-12-08"
+      datesCheckedAt: "2026-12-11"
     },
 {
       id: "wikicfp-nlai-2026---7th-international-conference-on-nlp--a",
@@ -16600,7 +16602,8 @@ const EVENTS_DATA = {
       links: {
         register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=203039&copyownerid=13881",
         website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=203039&copyownerid=13881"
-      }
+      },
+      isArchived: true
     },
 {
       id: "wikicfp-icaigc-2027---2027-ieee-international-conference-o",
