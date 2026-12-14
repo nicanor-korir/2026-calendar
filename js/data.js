@@ -5,7 +5,7 @@ const EVENTS_DATA = {
   meta: {
     title: "2026 Tech Events Calendar",
     subtitle: "Your curated roadmap to impactful AI, Robotics & Startup events in 2026",
-    totalEvents: 20,
+    totalEvents: 353,
     totalPrizes: "$2M+",
     berlinEvents: 1,
     cfpCount: 16
@@ -16749,6 +16749,1199 @@ const EVENTS_DATA = {
         website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=202995&copyownerid=176754"
       },
       isArchived: true
+    },
+
+    // ========================================
+    // AUTO-ADDED EVENTS (2026-12-14)
+    // ========================================
+    {
+      id: "devpost-32333",
+      title: "U-Tec Hackathon Gamma",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-17T00:00:00.000Z",
+        end: "2026-12-17T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "17" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "₹ 100,000", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://u-tec-hackathon-gamma.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://u-tec-hackathon-gamma.devpost.com/",
+        website: "https://u-tec-hackathon-gamma.devpost.com/"
+      }
+    },
+    {
+      id: "devpost-32348",
+      title: "TechFiesta'27",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-15T00:00:00.000Z",
+        end: "2026-12-15T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "15" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "₹ 350,000", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://techfiesta-27.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://techfiesta-27.devpost.com/",
+        website: "https://techfiesta-27.devpost.com/"
+      }
+    },
+    {
+      id: "devpost-32132",
+      title: "OVO Hack 48",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-18T00:00:00.000Z",
+        end: "2026-12-18T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "18" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "$0", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://ovo-hack-48.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://ovo-hack-48.devpost.com/",
+        website: "https://ovo-hack-48.devpost.com/"
+      }
+    },
+    {
+      id: "devpost-32297",
+      title: "hack55",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-18T00:00:00.000Z",
+        end: "2026-12-18T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "18" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "$0", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://hack55.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://hack55.devpost.com/",
+        website: "https://hack55.devpost.com/"
+      }
+    },
+    {
+      id: "devpost-32390",
+      title: "Larpathon",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-22T00:00:00.000Z",
+        end: "2026-12-22T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "22" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "₹ 0", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://larpathon1.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://larpathon1.devpost.com/",
+        website: "https://larpathon1.devpost.com/"
+      }
+    },
+    {
+      id: "devpost-32284",
+      title: "Global FinTech Innovation Challenge 2026",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-20T00:00:00.000Z",
+        end: "2026-12-20T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "20" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "$0", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://global-fintech-2026.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://global-fintech-2026.devpost.com/",
+        website: "https://global-fintech-2026.devpost.com/"
+      }
+    },
+    {
+      id: "devpost-32319",
+      title: "ForgeHacks December 2026",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-20T00:00:00.000Z",
+        end: "2026-12-20T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "20" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "$29,961", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://forgehacks-december-2026.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://forgehacks-december-2026.devpost.com/",
+        website: "https://forgehacks-december-2026.devpost.com/"
+      }
+    },
+    {
+      id: "devpost-32387",
+      title: "Agora Edtech Sprint (HCM)",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-22T00:00:00.000Z",
+        end: "2026-12-22T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "22" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "$8,000", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://agora-edtech-sprint-hcm.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://agora-edtech-sprint-hcm.devpost.com/",
+        website: "https://agora-edtech-sprint-hcm.devpost.com/"
+      }
+    },
+    {
+      id: "devpost-30359",
+      title: "CrackleHacks",
+      organizer: "devpost",
+      icon: "💻",
+      page: "hackathons",
+      category: ["hackathon"],
+      type: [],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "devpost", color: "default" }
+      ],
+      dates: {
+        start: "2026-12-20T00:00:00.000Z",
+        end: "2026-12-20T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Dec", day: "20" },
+      datesTBD: false,
+      eventType: "Hackathon",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: { amount: "$335", icon: "💰" },
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "New hackathons found from devpost. Click to learn more.",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "https://cracklehacks.devpost.com/" }
+        ]
+      },
+      links: {
+        register: "https://cracklehacks.devpost.com/",
+        website: "https://cracklehacks.devpost.com/"
+      }
+    },
+    {
+      id: "wikicfp-gai-2027---the-second-international-summer-school-",
+      title: "GAI 2027 : The Second International Summer School on Generative AI",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-07-05T00:00:00.000Z",
+        end: "2027-09-07T00:00:00.000Z",
+        deadline: "2027-06-30T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Jun", day: "30" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "The Second International Summer School on Generative AI [Córdoba, Spain] [Jul 5, 2027 - Sep 7, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204813&copyownerid=185923" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204813&copyownerid=185923",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204813&copyownerid=185923"
+      }
+    },
+    {
+      id: "wikicfp-prai--ei-2027---2027-10th-international-conference",
+      title: "PRAI--EI 2027 : 2027 10th International Conference on Pattern Recognition and Artificial Intelligence (PRAI 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-08-06T00:00:00.000Z",
+        end: "2027-08-08T00:00:00.000Z",
+        deadline: "2027-03-15T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Mar", day: "15" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 10th International Conference on Pattern Recognition and Artificial Intelligence (PRAI 2027) [Chongqing, China] [Aug 6, 2027 - Aug 8, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204782&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204782&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204782&copyownerid=13881"
+      }
+    },
+    {
+      id: "wikicfp-icoai-2027---2027-the-14th-international-conferenc",
+      title: "ICOAI 2027 : 2027 The 14th International Conference on Artificial Intelligence (ICOAI 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-09-28T00:00:00.000Z",
+        end: "2027-09-30T00:00:00.000Z",
+        deadline: "2027-04-20T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Apr", day: "20" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 The 14th International Conference on Artificial Intelligence (ICOAI 2027) [Venice, Italy] [Sep 28, 2027 - Sep 30, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204771&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204771&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204771&copyownerid=13881"
+      }
+    },
+    {
+      id: "wikicfp-ieee-irce-2027---ieee--2027-10th-international-con",
+      title: "IEEE IRCE 2027 : IEEE--2027 10th International Conference on Intelligent Robotics and Control Engineering (IRCE 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-08-06T00:00:00.000Z",
+        end: "2027-08-09T00:00:00.000Z",
+        deadline: "2027-03-15T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Mar", day: "15" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "IEEE--2027 10th International Conference on Intelligent Robotics and Control Engineering (IRCE 2027) [Qingdao, China] [Aug 6, 2027 - Aug 9, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204762&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204762&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204762&copyownerid=13881"
+      }
+    },
+    {
+      id: "wikicfp-ala-2027---adaptive-and-learning-agents-workshop-a",
+      title: "ALA 2027 : Adaptive and Learning Agents Workshop at AAMAS 2027",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-05-03T00:00:00.000Z",
+        end: "2027-05-04T00:00:00.000Z",
+        deadline: "2027-01-24T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Jan", day: "24" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "Adaptive and Learning Agents Workshop at AAMAS 2027 [Hanoi, Vietnam] [May 3, 2027 - May 4, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204754&copyownerid=201567" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204754&copyownerid=201567",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204754&copyownerid=201567"
+      }
+    },
+    {
+      id: "wikicfp-cyberais--2027---international-workshop-on-artific",
+      title: "CyberAIS  2027 : International Workshop on Artificial Intelligence and Agentic Systems for Cybersecurity (CyberAIS 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-02-26T00:00:00.000Z",
+        end: "2027-02-26T00:00:00.000Z",
+        deadline: "2026-12-10T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Dec", day: "10" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "International Workshop on Artificial Intelligence and Agentic Systems for Cybersecurity (CyberAIS 2027) [Valletta, Malta] [Feb 26, 2027 - Feb 26, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204719&copyownerid=201555" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204719&copyownerid=201555",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204719&copyownerid=201555"
+      }
+    },
+    {
+      id: "wikicfp-artificial-intelligence-2027---3rd-international-c",
+      title: "Artificial Intelligence 2027 : 3rd International Conference on Artificial Intelligence and Machine Learning",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-10-18T00:00:00.000Z",
+        end: "2027-10-19T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Oct", day: "18-19" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "3rd International Conference on Artificial Intelligence and Machine Learning [Barcelona, Spain] [Oct 18, 2027 - Oct 19, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204669&copyownerid=201530" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204669&copyownerid=201530",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204669&copyownerid=201530"
+      }
+    },
+    {
+      id: "wikicfp-safe-ml-2027---3rd-international-workshop-on-secur",
+      title: "SAFE-ML 2027 : 3rd International Workshop on Secure, Accountable, and Verifiable Machine Learning",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-05-17T00:00:00.000Z",
+        end: "2027-05-21T00:00:00.000Z",
+        deadline: "2027-02-04T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Feb", day: "4" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "3rd International Workshop on Secure, Accountable, and Verifiable Machine Learning [San Sebastian, Spain] [May 17, 2027 - May 21, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204638&copyownerid=201511" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204638&copyownerid=201511",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204638&copyownerid=201511"
+      }
+    },
+    {
+      id: "wikicfp-ideas-2027---national-conference---oran--algeria--",
+      title: "IDEAS 2027 : National Conference · Oran, Algeria - Innovation in Data Engineering &amp; Artificial Intelligence  IDEAS'2027 — Second Edition",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-07-04T00:00:00.000Z",
+        end: "2027-07-05T00:00:00.000Z",
+        deadline: "2027-02-07T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Feb", day: "7" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "National Conference · Oran, Algeria - Innovation in Data Engineering & Artificial Intelligence  IDEAS'2027 — Second Edition [Algeria] [Jul 4, 2027 - Jul 5, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204583&copyownerid=56745" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204583&copyownerid=56745",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204583&copyownerid=56745"
+      }
+    },
+    {
+      id: "wikicfp-ctml-2027---2027-international-conference-on-compu",
+      title: "CTML 2027 : 2027 International Conference on Computational Theory and Machine Learning (CTML 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-08-13T00:00:00.000Z",
+        end: "2027-08-15T00:00:00.000Z",
+        deadline: "2027-02-28T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Feb", day: "28" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 International Conference on Computational Theory and Machine Learning (CTML 2027) [Rio de Janeiro, Brazil] [Aug 13, 2027 - Aug 15, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204566&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204566&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204566&copyownerid=13881"
+      }
+    },
+    {
+      id: "wikicfp-crc-2027---2027-12th-international-conference-on-c",
+      title: "CRC 2027 : 2027 12th International Conference on Control, Robotics and Cybernetics (CRC 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-10-15T00:00:00.000Z",
+        end: "2027-10-17T00:00:00.000Z",
+        deadline: "2027-06-01T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Jun", day: "1" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 12th International Conference on Control, Robotics and Cybernetics (CRC 2027) [Guangzhou, China] [Oct 15, 2027 - Oct 17, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204562&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204562&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204562&copyownerid=13881"
+      }
+    },
+    {
+      id: "wikicfp-rcae-2027---2027-10th-international-conference-on-",
+      title: "RCAE 2027 : 2027 10th International Conference on Robotics, Control and Automation Engineering (RCAE 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-07-16T00:00:00.000Z",
+        end: "2027-07-18T00:00:00.000Z",
+        deadline: "2027-03-01T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Mar", day: "1" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 10th International Conference on Robotics, Control and Automation Engineering (RCAE 2027) [Yinchuan, China] [Jul 16, 2027 - Jul 18, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204560&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204560&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204560&copyownerid=13881"
+      }
+    },
+    {
+      id: "wikicfp-aipr-2027---2027-10th-international-conference-on-",
+      title: "AIPR 2027 : 2027 10th International Conference on Artificial Intelligence and Pattern Recognition (AIPR 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-09-24T00:00:00.000Z",
+        end: "2027-09-26T00:00:00.000Z",
+        deadline: "2027-04-30T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Apr", day: "30" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 10th International Conference on Artificial Intelligence and Pattern Recognition (AIPR 2027) [Quanzhou, China] [Sep 24, 2027 - Sep 26, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204557&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204557&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204557&copyownerid=13881"
+      }
+    },
+    {
+      id: "wikicfp-aime-dc-2027---call-for-doctoral-consortium-submis",
+      title: "AIME DC 2027 : Call for Doctoral Consortium submissions",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-07-05T00:00:00.000Z",
+        end: "2027-07-08T00:00:00.000Z",
+        deadline: "2027-03-31T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Mar", day: "31" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "Call for Doctoral Consortium submissions [Amsterdam, Netherlands] [Jul 5, 2027 - Jul 8, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204541&copyownerid=171528" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204541&copyownerid=171528",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204541&copyownerid=171528"
+      }
+    },
+    {
+      id: "wikicfp-cic--2027---workshop-on-computational-intelligence",
+      title: "CIC² 2027 : Workshop on Computational Intelligence in Cluster, Cloud, and Internet Computing",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-05-24T00:00:00.000Z",
+        end: "2027-05-27T00:00:00.000Z",
+        deadline: "2027-02-15T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Feb", day: "15" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "Workshop on Computational Intelligence in Cluster, Cloud, and Internet Computing [Dallas–Fort Worth, Texas, USA] [May 24, 2027 - May 27, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204523&copyownerid=66551" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204523&copyownerid=66551",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204523&copyownerid=66551"
+      }
+    },
+    {
+      id: "wikicfp-icmlm-2027---2027-international-conference-on-mach",
+      title: "ICMLM 2027 : 2027 International Conference on Machine Learning and Large Models",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-01-08T00:00:00.000Z",
+        end: "2027-01-10T00:00:00.000Z",
+        deadline: "2026-12-23T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Dec", day: "23" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 International Conference on Machine Learning and Large Models [Qingyang, China] [Jan 8, 2027 - Jan 10, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204456&copyownerid=163220" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204456&copyownerid=163220",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204456&copyownerid=163220"
+      }
+    },
+    {
+      id: "wikicfp-chil-2027---ahli-conference-on-health--inference--",
+      title: "CHIL 2027 : AHLI Conference on Health, Inference, and Learning",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-06-28T00:00:00.000Z",
+        end: "2027-06-30T00:00:00.000Z",
+        deadline: "2027-02-03T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Feb", day: "3" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "AHLI Conference on Health, Inference, and Learning [Chicago, IL, USA] [Jun 28, 2027 - Jun 30, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204406&copyownerid=3032" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204406&copyownerid=3032",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204406&copyownerid=3032"
+      }
+    },
+    {
+      id: "wikicfp-deeplearn-2027---14th-international-school-on-deep",
+      title: "DeepLearn 2027 : 14th International School on Deep Learning",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-07-26T00:00:00.000Z",
+        end: "2027-07-30T00:00:00.000Z",
+        deadline: null,
+        countdownTarget: "start"
+      },
+      dateDisplay: { month: "Jul", day: "26-30" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "14th International School on Deep Learning [Pula, Croatia] [Jul 26, 2027 - Jul 30, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204393&copyownerid=104521" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204393&copyownerid=104521",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204393&copyownerid=104521"
+      }
+    },
+    {
+      id: "wikicfp-spml--ei-2027---2027-10th-international-conference",
+      title: "SPML--EI 2027 : 2027 10th International Conference on Signal Processing and Machine Learning (SPML 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-07-02T00:00:00.000Z",
+        end: "2027-07-04T00:00:00.000Z",
+        deadline: "2027-02-20T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Feb", day: "20" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 10th International Conference on Signal Processing and Machine Learning (SPML 2027) [Xi'an, China] [Jul 2, 2027 - Jul 4, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204380&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204380&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204380&copyownerid=13881"
+      }
+    },
+    {
+      id: "wikicfp-icdma-2027---2027-ieee-9th-international-conferenc",
+      title: "ICDMA 2027 : 2027 IEEE 9th International Conference on Digital Manufacturing and Automation (ICDMA 2027)",
+      organizer: "wikicfp",
+      icon: "📄",
+      page: "cfp",
+      category: ["cfp"],
+      type: ["ml"],
+      tags: [
+        { text: "NEW", color: "gold" },
+        { text: "wikicfp", color: "default" }
+      ],
+      dates: {
+        start: "2027-05-14T00:00:00.000Z",
+        end: "2027-05-16T00:00:00.000Z",
+        deadline: "2026-12-15T00:00:00.000Z",
+        countdownTarget: "deadline"
+      },
+      dateDisplay: { month: "Dec", day: "15" },
+      datesTBD: false,
+      eventType: "CFP",
+      isUrgent: false,
+      isFeatured: false,
+      isNew: true,
+      addedDate: "2026-12-14",
+      prize: null,
+      location: { type: "online", city: null, country: null, display: "Online / TBA" },
+      modal: {
+        overview: "2027 IEEE 9th International Conference on Digital Manufacturing and Automation (ICDMA 2027) [Wuhan, China] [May 14, 2027 - May 16, 2027]",
+        requirements: null,
+        keyDates: null,
+        topics: null,
+        resources: [
+          { icon: "🌐", label: "Official Website", url: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204378&copyownerid=13881" }
+        ]
+      },
+      links: {
+        register: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204378&copyownerid=13881",
+        website: "http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204378&copyownerid=13881"
+      }
     }
   ]
 };
