@@ -3,40 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2027 plan</title>
-  <meta name="description" content="A small year planner for the few events worth going to in 2027.">
+  <title>2027 | Nicanor Korir</title>
+  <meta name="description" content="Nicanor Korir's 2027 events.">
+  <meta name="author" content="Nicanor Korir">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161616'/%3E%3Crect x='6' y='8' width='12' height='6' rx='1.5' fill='%23ffd91a'/%3E%3Crect x='14' y='18' width='12' height='6' rx='1.5' fill='%23e23b35'/%3E%3C/svg%3E">
+  <script>
+    // Before first paint, so a saved theme never flashes the other one
+    try { const t = JSON.parse(localStorage.getItem('plan2027-ui')).theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="css/planner.css">
 </head>
 <body>
-  <header class="top">
-    <div>
-      <h1>2027</h1>
-      <p id="summary"></p>
-      <p id="soonest"></p>
+  <header>
+    <div class="bar-top">
+      <a href="https://nicanor.xyz">Nicanor Korir</a>
+      <button class="quiet" id="theme"></button>
     </div>
-    <div class="actions">
-      <button class="primary" id="add">Add event</button>
-      <button id="ics">Export to calendar</button>
+    <div class="top">
+      <div>
+        <h1>2027</h1>
+        <p id="summary"></p>
+        <p id="soonest"></p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="add">Add</button>
+        <button id="ics">Export</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section aria-labelledby="year-h">
-      <h2 id="year-h" class="sr">Year view</h2>
-      <div id="year"></div>
-      <p class="key"><span class="going">Going</span><span class="considering">Considering</span><span class="weekend">Weekend</span></p>
+    <section aria-label="Calendar">
+      <div class="views">
+        <div class="seg" role="group" aria-label="View">
+          <button data-view="year">Year</button><button data-view="quarter">Quarter</button><button data-view="month">Month</button>
+        </div>
+        <div class="step" id="step">
+          <button id="prev" aria-label="Previous">←</button>
+          <strong id="period" aria-live="polite"></strong>
+          <button id="next-period" aria-label="Next">→</button>
+        </div>
+        <p class="key"><span class="going">Going</span><span class="considering">Considering</span></p>
+      </div>
+      <div id="calendar"></div>
     </section>
 
     <div class="cols">
       <section aria-labelledby="going-h">
         <div class="head">
-          <h2 id="going-h" tabindex="-1">Going</h2>
-          <label>Most events this year
-            <select id="limit"></select>
-          </label>
+          <h2 id="going-h">Going</h2>
+          <label>Limit <select id="limit"></select></label>
         </div>
         <div id="going"></div>
       </section>
@@ -54,12 +72,11 @@
 
     <section aria-labelledby="world-h" id="world-section">
       <div class="head"><h2 id="world-h" tabindex="-1">World events</h2></div>
-      <p class="intro">The best-known events from the 2026 calendar. They stay out of your plan until you choose Consider.</p>
       <ul id="world"></ul>
     </section>
 
     <section aria-labelledby="done-h" id="done-section" hidden>
-      <div class="head"><h2 id="done-h">Looking back</h2></div>
+      <div class="head"><h2 id="done-h">Past</h2></div>
       <div id="done"></div>
     </section>
 
@@ -70,37 +87,37 @@
   </main>
 
   <footer>
-    <p>Your plan is saved in this browser only. <span id="backup-state"></span></p>
+    <p>Saved in this browser. <span id="backup-state"></span></p>
     <p class="actions">
-      <button id="backup">Save backup</button>
-      <button id="restore">Restore backup</button>
-      <a href="2026/index.html">2026 calendar</a>
+      <button id="backup">Back up</button>
+      <button id="restore">Restore</button>
+      <a href="2026/index.html">2026</a>
     </p>
     <input type="file" id="file" accept=".json,application/json" hidden>
   </footer>
 
   <dialog id="editor" aria-labelledby="editor-h">
     <form id="form" novalidate>
-      <h2 id="editor-h">Add event</h2>
+      <h2 id="editor-h"></h2>
       <p id="error" role="alert"></p>
       <label>Name <input name="name" id="f-name" maxlength="120" autocomplete="off"></label>
       <div class="pair">
-        <label>First day <input type="date" name="start" id="f-start" min="2027-01-01" max="2027-12-31"></label>
-        <label>Last day <input type="date" name="end" id="f-end" min="2027-01-01"></label>
+        <label>Start <input type="date" name="start" id="f-start" min="2027-01-01" max="2027-12-31"></label>
+        <label>End <input type="date" name="end" id="f-end" min="2027-01-01"></label>
       </div>
-      <label>Why go? <textarea name="reason" id="f-reason" rows="2" maxlength="500" placeholder="The one thing you want to come home with"></textarea></label>
+      <label>Why <textarea name="reason" id="f-reason" rows="2" maxlength="500"></textarea></label>
       <div class="pair">
         <label>Place <input name="place" id="f-place" maxlength="120" autocomplete="off"></label>
-        <label>Cost in € <input name="cost" id="f-cost" type="number" min="0" step="1" inputmode="numeric"></label>
+        <label>Cost (€) <input name="cost" id="f-cost" type="number" min="0" step="1" inputmode="numeric"></label>
       </div>
       <div class="pair">
         <label>Decide by <input type="date" name="decide" id="f-decide"></label>
-        <label>Link <input type="url" name="url" id="f-url" placeholder="https://"></label>
+        <label>Link <input type="url" name="url" id="f-url"></label>
       </div>
       <label>Notes <textarea name="note" id="f-note" rows="2" maxlength="1000"></textarea></label>
       <div class="actions end">
         <button type="button" id="cancel">Cancel</button>
-        <button class="primary" id="save">Save</button>
+        <button class="primary" id="save"></button>
       </div>
     </form>
   </dialog>

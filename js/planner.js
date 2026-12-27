@@ -13,6 +13,19 @@
   let editing = null;      // { id, commit } while the dialog is open
   let toastTimer;
 
+  // How the page looks, kept apart from the plan so it stays out of backups
+  const UI = KEY + '-ui';
+  const FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const ui = { view: 'year', theme: null };
+  try {
+    const saved = JSON.parse(localStorage.getItem(UI)) || {};
+    if (['year', 'quarter', 'month'].includes(saved.view)) ui.view = saved.view;
+    if (['light', 'dark'].includes(saved.theme)) ui.theme = saved.theme;
+  } catch { /* use the defaults */ }
+  const now = C.localToday();
+  let month = now.startsWith(`${C.YEAR}-`) ? +now.slice(5, 7) - 1 : 0;
+  const saveUi = () => { try { localStorage.setItem(UI, JSON.stringify(ui)); } catch { /* storage blocked */ } };
+
   function load() {
     let text = null;
     try { text = localStorage.getItem(KEY); return text ? C.parseBackup(text) : C.emptyState(); }
@@ -27,7 +40,7 @@
     state = next;
     const saved = persist();
     render();
-    if (!saved) toast('This browser is blocking storage, so changes will be lost. Save a backup.');
+    if (!saved) toast('Not saved: storage is blocked. Back up instead.');
     else if (message) toast(message, () => { state = before; persist(); render(); });
   }
   function persist() {
@@ -49,8 +62,73 @@
   const events = () => C.resolve([...SHORTLIST_2027, ...WORLD_2027], state);
 
   // ---- Views ----
+  const onCalendar = (all, today) => all.filter(e =>
+    ['going', 'went'].includes(e.status) || (e.status === 'considering' && e.end >= today));
+  const kindOf = e => e.status === 'considering' ? 'considering' : 'going';
+
+  // Give each event the first lane where it doesn't collide with another
+  function layOut(events, first, last) {
+    const lanes = [];
+    const bars = events.filter(e => e.start <= last && e.end >= first).map(e => {
+      const from = e.start < first ? 1 : C.daysBetween(first, e.start) + 1;
+      const to = C.daysBetween(first, e.end > last ? last : e.end) + 1;
+      let lane = lanes.findIndex(l => l.at(-1).to < from);
+      if (lane < 0) lane = lanes.push([]) - 1;
+      const bar = { e, from, to, lane };
+      lanes[lane].push(bar);
+      return bar;
+    });
+    return { lanes, bars };
+  }
+
+  // One month as weeks, Monday first, with its events and deadlines listed below
+  function monthView(m, all, today) {
+    const first = `${C.YEAR}-${String(m + 1).padStart(2, '0')}-01`;
+    const count = new Date(Date.UTC(C.YEAR, m + 1, 0)).getUTCDate();
+    const last = C.addDays(first, count - 1);
+    const lead = (new Date(C.toMs(first)).getUTCDay() + 6) % 7;
+    const shown = onCalendar(all, today);
+    let weeks = '';
+    for (let start = C.addDays(first, -lead); start <= last; start = C.addDays(start, 7)) {
+      let cells = '';
+      for (let i = 0; i < 7; i++) {
+        const date = C.addDays(start, i);
+        const inside = date >= first && date <= last;
+        cells += `<i class="${i > 4 ? 'we' : ''}${date === today ? ' now' : ''}" style="grid-column:${i + 1}">${inside ? +date.slice(8) : ''}</i>`;
+      }
+      // Clip to the month so a week shared by two months isn't drawn twice
+      const end = C.addDays(start, 6);
+      const a = start < first ? first : start, z = end > last ? last : end;
+      const shift = C.daysBetween(start, a);
+      weeks += `<div class="week">${cells}${layOut(shown, a, z).bars.map(b =>
+        `<button class="bar ${kindOf(b.e)}" data-do="show" data-id="${esc(b.e.id)}" title="${esc(b.e.name)}"
+          aria-label="${esc(b.e.name)}, ${range(b.e)}, ${kindOf(b.e)}" style="grid-column:${b.from + shift} / ${b.to + shift + 1};grid-row:${b.lane + 2}">${esc(b.e.name)}</button>`).join('')}</div>`;
+    }
+    const list = [
+      ...shown.filter(e => e.start <= last && e.end >= first).map(e => ({ e, date: e.start, text: range(e), kind: kindOf(e) })),
+      ...all.filter(e => e.status === 'considering' && e.end >= today).map(e => ({ e, date: C.decision(e).date, text: `Decide ${day(C.decision(e).date)}`, kind: 'due' }))
+        .filter(x => x.date >= first && x.date <= last)
+    ].sort((a, b) => a.date.localeCompare(b.date));
+    return `<div class="sheet"><h3>${FULL[m]}</h3>
+      <div class="week names" aria-hidden="true">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span>${d}</span>`).join('')}</div>${weeks}
+      <ul>${list.map(x => `<li class="${x.kind}"><button class="link" data-do="show" data-id="${esc(x.e.id)}">${esc(x.e.name)}</button> ${x.text}</li>`).join('')}</ul></div>`;
+  }
+
+  function calendar(all, today) {
+    const q = Math.floor(month / 3);
+    $('step').hidden = ui.view === 'year';
+    $('period').textContent = ui.view === 'month' ? FULL[month] : `Q${q + 1}`;
+    $('prev').disabled = ui.view === 'month' ? month === 0 : q === 0;
+    $('next-period').disabled = ui.view === 'month' ? month === 11 : q === 3;
+    for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === ui.view);
+    $('calendar').className = `v-${ui.view}`;
+    $('calendar').innerHTML = ui.view === 'year' ? yearView(all, today)
+      : (ui.view === 'month' ? [month] : [0, 1, 2].map(i => q * 3 + i)).map(m => monthView(m, all, today)).join('');
+    if (ui.view === 'year') clearUnderNames();
+  }
+
   function yearView(all, today) {
-    const shown = all.filter(e => ['going', 'went'].includes(e.status) || (e.status === 'considering' && e.end >= today));
+    const shown = onCalendar(all, today);
     return MONTHS.map((name, m) => {
       const ym = `${C.YEAR}-${String(m + 1).padStart(2, '0')}`;
       const count = new Date(Date.UTC(C.YEAR, m + 1, 0)).getUTCDate();
@@ -60,16 +138,7 @@
         const wd = new Date(C.toMs(date)).getUTCDay();
         cells += `<i class="${wd % 6 ? '' : 'we'}${date === today ? ' now' : ''}" style="grid-column:${d}">${d}</i>`;
       }
-      const lanes = [];
-      const bars = shown.filter(e => e.start <= `${ym}-${count}` && e.end >= `${ym}-01`).map(e => {
-        const from = e.start < `${ym}-01` ? 1 : +e.start.slice(8);
-        const to = e.end > `${ym}-${count}` ? count : +e.end.slice(8);
-        let lane = lanes.findIndex(l => l.at(-1).to < from);
-        if (lane < 0) lane = lanes.push([]) - 1;
-        const bar = { e, from, to, lane };
-        lanes[lane].push(bar);
-        return bar;
-      });
+      const { lanes, bars } = layOut(shown, `${ym}-01`, `${ym}-${count}`);
       const html = bars.map(b => {
         // Put the name in whichever gap beside the bar is wider
         const row = lanes[b.lane], i = row.indexOf(b);
@@ -77,13 +146,13 @@
         const left = i === 0 ? b.from - 1 : 0;
         const onLeft = left > right && right < 14;
         const col = onLeft ? `1 / ${b.from}` : `${b.to + 1} / ${b.to + 1 + right}`;
-        const kind = b.e.status === 'considering' ? 'considering' : 'going';
+        const kind = kindOf(b.e);
         const tag = Math.max(left, right) < 3 ? '' :
           `<span class="tag ${onLeft ? 'left' : ''}" aria-hidden="true" data-do="show" data-id="${esc(b.e.id)}" style="grid-column:${col};grid-row:${b.lane + 1}">${esc(b.e.name)}</span>`;
         return `<button class="bar ${kind}" data-do="show" data-id="${esc(b.e.id)}" title="${esc(b.e.name)}, ${range(b.e)}"
           aria-label="${esc(b.e.name)}, ${range(b.e)}, ${kind}" style="grid-column:${b.from} / ${b.to + 1};grid-row:${b.lane + 1}"></button>${tag}`;
       }).join('');
-      return `<div class="month"><b>${name}</b><div class="days" style="grid-template-rows:repeat(${Math.max(1, lanes.length)},32px)">${cells}${html}</div></div>`;
+      return `<div class="month"><button class="link" data-month="${m}" aria-label="${FULL[m]}">${name}</button><div class="days" style="grid-template-rows:repeat(${Math.max(1, lanes.length)},32px)">${cells}${html}</div></div>`;
     }).join('');
   }
 
@@ -94,11 +163,11 @@
     const url = C.safeUrl(e.url);
     return `<h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(e.name)}</a>` : esc(e.name)}</h3>`;
   };
-  const meta = e => `<p class="meta">${[range(e), esc(e.place), e.cost ? `about €${Number(e.cost).toLocaleString('en')}` : ''].filter(Boolean).join(', ')}</p>`;
+  const meta = e => `<p class="meta">${[range(e), esc(e.place), e.cost ? `€${Number(e.cost).toLocaleString('en')}` : ''].filter(Boolean).join(', ')}</p>`;
   const cautions = (e, all) => {
     const clash = C.overlaps(e, all);
-    return (e.confirmed ? '' : '<p class="warn">Dates not confirmed by the organiser</p>') +
-      (clash.length ? `<p class="warn">Same days as ${clash.map(o => esc(o.name)).join(', ')}</p>` : '');
+    return (e.confirmed ? '' : '<p class="warn">Dates unconfirmed</p>') +
+      (clash.length ? `<p class="warn">Overlaps ${clash.map(o => esc(o.name)).join(', ')}</p>` : '');
   };
 
   function goingCard(e, all, today) {
@@ -107,10 +176,10 @@
       ${e.reason ? `<p class="why">${esc(e.reason)}</p>` : ''}${cautions(e, all)}
       ${e.note ? `<p class="small">${esc(e.note)}</p>` : ''}
       <div class="actions">${over
-        ? btn('went', e.id, 'I went') + btn('skipped', e.id, 'I didn’t go')
-        : C.TASKS.map(([t, label]) => `<button data-do="task" data-id="${esc(e.id)}" data-task="${t}" aria-pressed="${!!e.tasks[t]}">${label}${e.tasks[t] ? ' done' : ''}</button>`).join('')}
+        ? btn('went', e.id, 'Went') + btn('skipped', e.id, 'Missed')
+        : C.TASKS.map(([t, label]) => `<button data-do="task" data-id="${esc(e.id)}" data-task="${t}" aria-pressed="${!!e.tasks[t]}">${label}${e.tasks[t] ? ' ✓' : ''}</button>`).join('')}
       </div>
-      <div class="actions">${btn('edit', e.id, 'Edit', 'quiet')}${over ? '' : `<a class="quiet" href="${esc(C.googleUrl(e))}" target="_blank" rel="noopener">Add to Google Calendar</a>` + btn('unsure', e.id, 'Move back to considering', 'quiet')}</div>
+      <div class="actions">${btn('edit', e.id, 'Edit', 'quiet')}${over ? '' : `<a class="quiet" href="${esc(C.googleUrl(e))}" target="_blank" rel="noopener">Google Calendar</a>` + btn('unsure', e.id, 'Move back', 'quiet')}</div>
     </article>`;
   }
 
@@ -119,19 +188,18 @@
     const late = d.date < today;
     return `<article class="item" ${anchor(e)}>${title(e)}${meta(e)}
       ${e.reason ? `<p class="why">${esc(e.reason)}</p>` : ''}${cautions(e, all)}
-      <p class="${late ? 'warn' : 'small'}">${late ? 'Was due' : 'Decide by'} ${day(d.date)}${d.why ? `: ${esc(d.why)}` : ''}</p>
+      <p class="${late ? 'warn' : 'small'}">${late ? 'Was due' : 'Decide by'} ${day(d.date)}${d.why ? `, ${esc(d.why)}` : ''}</p>
       ${e.note ? `<p class="small">${esc(e.note)}</p>` : ''}
-      <div class="actions">${btn('commit', e.id, 'I’m going')}${btn('edit', e.id, 'Edit', 'quiet')}${btn('drop', e.id, 'Drop', 'quiet')}</div>
+      <div class="actions">${btn('commit', e.id, 'Go')}${btn('edit', e.id, 'Edit', 'quiet')}${btn('drop', e.id, 'Drop', 'quiet')}</div>
     </article>`;
   }
 
   function nextRow(a, today) {
     const n = C.daysBetween(today, a.date);
     const when = n === 0 ? 'today' : n > 0 ? `in ${plural(n, 'day')}` : `${plural(-n, 'day')} ago`;
-    const what = a.kind === 'decide' ? `Decide on ${esc(a.event.name)}`
-      : a.kind === 'review' ? `Did you go to ${esc(a.event.name)}?` : esc(a.event.name);
+    const what = esc(a.event.name);
     const live = a.kind === 'event' && n < 0;
-    const detail = [live ? 'on now' : when, a.kind === 'decide' ? esc(a.why) : esc(a.event.place)].filter(Boolean).join(', ');
+    const detail = a.kind === 'decide' ? `Decide ${when}` : a.kind === 'review' ? 'Went or missed?' : live ? 'Now' : when;
     return `<li><button data-do="show" data-id="${esc(a.id)}"><b>${day(a.date)}</b><div>${what}<span class="${n < 0 && !live ? 'late' : ''}">${detail}</span></div></button></li>`;
   }
 
@@ -155,24 +223,21 @@
     const maybe = by('considering').filter(e => e.end >= today);
     const cost = [...going, ...by('went')].reduce((s, e) => s + (Number(e.cost) || 0), 0);
 
-    $('summary').textContent = (used ? `${plural(used, 'event')} chosen, ` : 'Nothing chosen yet, ') +
-      (used > state.limit ? `${used - state.limit} over your limit` : free ? `${plural(free, 'place')} left` : 'no places left') +
-      (cost ? `. About €${cost.toLocaleString('en')} in total.` : '.');
+    $('summary').textContent = `${used} of ${plural(state.limit, 'event')}${cost ? `, €${cost.toLocaleString('en')}` : ''}`;
     // The single most useful thing to do now, so it is visible without scrolling
     const first = C.agenda(all, today)[0];
     $('soonest').innerHTML = first ? `Next: ${btn('show', first.id,
-      first.kind === 'decide' ? `decide on ${esc(first.event.name)} by ${day(first.date)}`
-      : first.kind === 'review' ? `did you go to ${esc(first.event.name)}?` : `${esc(first.event.name)}, ${range(first.event)}`, 'link')}` : '';
+      first.kind === 'decide' ? `${esc(first.event.name)}, decide by ${day(first.date)}`
+      : first.kind === 'review' ? `${esc(first.event.name)}, went or missed?` : `${esc(first.event.name)}, ${range(first.event)}`, 'link')}` : '';
     $('backup-state').textContent = backupState();
-    $('year').innerHTML = yearView(all, today);
-    clearUnderNames();
+    calendar(all, today);
     $('limit').innerHTML = Array.from({ length: 12 }, (_, i) => `<option${i + 1 === state.limit ? ' selected' : ''}>${i + 1}</option>`).join('');
     $('going').innerHTML = going.map(e => goingCard(e, all, today)).join('') +
-      Array.from({ length: free }, (_, i) => `<p class="open">Open place${i || free < 2 ? '' : `<span class="more"> and ${free - 1} more</span>`}${i ? '' : used ? '. Leaving it empty is fine.' : '. Choose from the events you’re considering, or add your own.'}</p>`).join('');
+      Array.from({ length: free }, (_, i) => `<p class="open">${i ? '' : `<span class="more">${free} </span>`}Open</p>`).join('');
     $('next').innerHTML = C.agenda(all, today).slice(0, 5).map(a => nextRow(a, today)).join('') ||
-      '<li class="empty">Nothing to do.</li>';
+      '<li class="empty">Nothing</li>';
     $('maybe').innerHTML = maybe.map(e => maybeCard(e, all, today)).join('') ||
-      '<p class="empty">Nothing to weigh up. Add an event when you hear of one worth the trip.</p>';
+      '<p class="empty">Nothing</p>';
 
     const world = by('listed').filter(e => e.end >= today);
     $('world-section').hidden = !world.length;
@@ -183,16 +248,16 @@
     const done = [...by('went'), ...by('skipped')].sort((a, b) => a.start.localeCompare(b.start));
     $('done-section').hidden = !done.length;
     $('done').innerHTML = done.map(e => `<article class="item" ${anchor(e)}>${title(e)}
-      <p class="meta">${range(e)}, ${e.status === 'went' ? 'went' : 'didn’t go'}</p>
-      ${e.reason ? `<p class="small">You wanted: ${esc(e.reason)}</p>` : ''}
-      <label class="small" for="v-${esc(e.id)}">Was it the right call? Would you go again?</label>
+      <p class="meta">${range(e)}, ${e.status === 'went' ? 'went' : 'missed'}</p>
+      ${e.reason ? `<p class="small">${esc(e.reason)}</p>` : ''}
+      <label class="small" for="v-${esc(e.id)}">Go again?</label>
       <input id="v-${esc(e.id)}" data-verdict="${esc(e.id)}" maxlength="500" value="${esc(e.verdict)}">
-      <div class="actions">${btn('reopen', e.id, 'Change answer', 'quiet')}</div></article>`).join('');
+      <div class="actions">${btn('reopen', e.id, 'Change', 'quiet')}</div></article>`).join('');
 
     const dropped = by('dropped');
     $('dropped-section').hidden = !dropped.length;
-    $('dropped-section').querySelector('summary').textContent = `${plural(dropped.length, 'dropped event')}`;
-    $('dropped').innerHTML = dropped.map(e => `<div class="item">${title(e)}${meta(e)}<div class="actions">${btn('unsure', e.id, 'Consider again')}</div></div>`).join('');
+    $('dropped-section').querySelector('summary').textContent = `${dropped.length} dropped`;
+    $('dropped').innerHTML = dropped.map(e => `<div class="item">${title(e)}${meta(e)}<div class="actions">${btn('unsure', e.id, 'Consider')}</div></div>`).join('');
   }
 
   // ---- Backups ----
@@ -200,8 +265,8 @@
   function backupState() {
     let last = null;
     try { last = JSON.parse(localStorage.getItem(BACKUP)); } catch { /* treat as never backed up */ }
-    if (!last || !C.isDate(last.date)) return 'Save a backup to keep it or move it to another device.';
-    return `Last backup: ${day(last.date)}. ` + (last.plan === JSON.stringify(state) ? 'It’s up to date.' : 'You’ve made changes since.');
+    if (!last || !C.isDate(last.date)) return 'No backup yet.';
+    return `Backed up ${day(last.date)}${last.plan === JSON.stringify(state) ? '' : ', changed since'}.`;
   }
   function markBackedUp() {
     try { localStorage.setItem(BACKUP, JSON.stringify({ date: C.localToday(), plan: JSON.stringify(state) })); } catch { /* storage blocked */ }
@@ -219,7 +284,7 @@
     card.classList.add('found');
   }
   const isFull = id => C.placesUsed(events().filter(e => e.id !== id)) >= state.limit;
-  const fullMessage = () => `All ${plural(state.limit, 'place')} are taken. Move one back to considering first, or raise your limit.`;
+  const fullMessage = () => `Limit reached (${state.limit})`;
 
   function act(name, id, el) {
     const e = events().find(x => x.id === id);
@@ -235,15 +300,15 @@
       if (isFull(id)) return toast(fullMessage());
       // A reason is the entry fee: ask for it when it is missing
       if (!e.reason) return openEditor(e, true);
-      set({ status: 'going' }, `You’re going to ${e.name}.`);
+      set({ status: 'going' }, `Going: ${e.name}`);
       return show(id);
     }
     const moves = {
-      consider: ['considering', `Added ${e.name} to considering.`],
-      unsure: ['considering', `${e.name} is back under considering.`],
-      drop: ['dropped', `Dropped ${e.name}.`],
-      went: ['went', `Marked ${e.name} as attended.`],
-      skipped: ['skipped', `Marked ${e.name} as not attended.`],
+      consider: ['considering', `Considering: ${e.name}`],
+      unsure: ['considering', `Considering: ${e.name}`],
+      drop: ['dropped', `Dropped: ${e.name}`],
+      went: ['went', `Went: ${e.name}`],
+      skipped: ['skipped', `Missed: ${e.name}`],
       reopen: ['going', null]
     };
     if (moves[name]) { set({ status: moves[name][0] }, moves[name][1]); (name === 'consider' ? $('world-h') : $('maybe-h')).focus({ preventScroll: true }); }
@@ -255,8 +320,8 @@
     showError(null);
     if (e) for (const f of C.FIELDS) $('form').elements[f].value = e[f] ?? '';
     $('f-end').min = e?.start || `${C.YEAR}-01-01`;
-    $('editor-h').textContent = committing ? `Going to ${e.name}` : e ? 'Edit event' : 'Add event';
-    $('save').textContent = committing ? 'I’m going' : 'Save';
+    $('editor-h').textContent = committing ? e.name : e ? 'Edit' : 'Add';
+    $('save').textContent = committing ? 'Go' : 'Save';
     $('editor').showModal();
     (committing ? $('f-reason') : $('f-name')).focus();
   }
@@ -272,7 +337,7 @@
     const values = {};
     for (const f of C.FIELDS) values[f] = $('form').elements[f].value.trim();
     const err = C.validate(values) ||
-      (committing && !values.reason ? ['reason', 'Write one reason to go. If nothing comes to mind, skip this one.'] : null);
+      (committing && !values.reason ? ['reason', 'Add a reason'] : null);
     if (err) return showError(err);
 
     const current = events().find(e => e.id === id);
@@ -284,7 +349,7 @@
     $('editor').close();
     const saved = id || `own-${Date.now().toString(36)}`;
     commit(C.patch(state, saved, changes),
-      committing ? `You’re going to ${values.name}.` : id ? 'Saved.' : `Added ${values.name} to considering.`);
+      committing ? `Going: ${values.name}` : id ? 'Saved' : `Added: ${values.name}`);
     show(saved);
   });
 
@@ -317,27 +382,53 @@
   $('ics').onclick = () => {
     const today = C.localToday();
     const live = events().filter(e => e.end >= today && ['going', 'considering'].includes(e.status));
-    if (!live.length) return toast('Nothing to export yet.');
+    if (!live.length) return toast('Nothing to export');
     download('2027-plan.ics', 'text/calendar', C.toICS(live));
-    toast('Downloaded. Open the file to add your events and decision dates to your calendar.');
+    toast('Downloaded. Open it to add to your calendar.');
   };
   $('backup').onclick = () => {
     download('2027-plan-backup.json', 'application/json', JSON.stringify(state, null, 2));
     markBackedUp();
-    toast('Backup downloaded.');
+    toast('Backed up');
   };
   $('restore').onclick = () => $('file').click();
   $('file').onchange = async ev => {
     const file = ev.target.files[0];
     ev.target.value = '';
     if (!file) return;
-    try { commit(C.parseBackup(await file.text()), 'Backup restored.'); markBackedUp(); }
-    catch { toast('That file isn’t a 2027 plan backup. Your plan is unchanged.'); }
+    try { commit(C.parseBackup(await file.text()), 'Restored'); markBackedUp(); }
+    catch { toast('Not a valid backup'); }
   };
+  // ---- Theme and calendar view ----
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const theme = () => ui.theme || (dark.matches ? 'dark' : 'light');
+  function applyTheme() {
+    if (ui.theme) document.documentElement.dataset.theme = ui.theme;
+    $('theme').textContent = theme() === 'dark' ? 'Light' : 'Dark';
+    $('theme').setAttribute('aria-label', `Switch to ${theme() === 'dark' ? 'light' : 'dark'} theme`);
+  }
+  $('theme').onclick = () => { ui.theme = theme() === 'dark' ? 'light' : 'dark'; saveUi(); applyTheme(); };
+  dark.addEventListener('change', applyTheme);
+  applyTheme();
+
+  const redraw = () => calendar(events(), C.localToday());
+  const setView = v => { ui.view = v; saveUi(); redraw(); };
+  const step = n => { month = Math.min(11, Math.max(0, month + n * (ui.view === 'month' ? 1 : 3))); redraw(); };
+  for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => setView(b.dataset.view);
+  $('prev').onclick = () => step(-1);
+  $('next-period').onclick = () => step(1);
+  $('calendar').addEventListener('click', ev => {
+    const m = ev.target.closest('[data-month]');
+    if (!m) return;
+    month = +m.dataset.month;
+    setView('month');
+    document.querySelector('[data-view=month]').focus({ preventScroll: true });
+  });
+
   // Keep two open tabs in step
   addEventListener('storage', ev => { if (ev.key === KEY) { state = load(); render(); } });
 
   render();
-  new ResizeObserver(clearUnderNames).observe($('year'));
+  new ResizeObserver(clearUnderNames).observe($('calendar'));
   document.fonts?.ready.then(clearUnderNames);
 })();

@@ -43,7 +43,7 @@ const PlanCore = (() => {
   // The date to make up your mind by: the real deadline, else six weeks ahead.
   function decision(e) {
     if (isDate(e.decide)) return { date: e.decide, why: e.decideWhy || '', suggested: false };
-    return { date: addDays(e.start, -42), why: 'six weeks before it starts', suggested: true };
+    return { date: addDays(e.start, -42), why: '', suggested: true };
   }
 
   // What needs attention, soonest first.
@@ -61,12 +61,12 @@ const PlanCore = (() => {
   }
 
   function validate(v) {
-    if (!v.name || !v.name.trim()) return ['name', 'Give the event a name.'];
-    if (!isDate(v.start)) return ['start', 'Add the first day.'];
-    if (v.start.slice(0, 4) !== String(YEAR)) return ['start', `This plan covers ${YEAR}. Pick a day in ${YEAR}.`];
-    if (v.end && (!isDate(v.end) || v.end < v.start)) return ['end', 'The last day can’t be before the first.'];
-    if (v.decide && (!isDate(v.decide) || v.decide > v.start)) return ['decide', 'Decide before the event starts.'];
-    if (v.url && !safeUrl(v.url)) return ['url', 'Use a full link that starts with https://'];
+    if (!v.name || !v.name.trim()) return ['name', 'Add a name'];
+    if (!isDate(v.start)) return ['start', 'Add a start date'];
+    if (v.start.slice(0, 4) !== String(YEAR)) return ['start', `Pick a date in ${YEAR}`];
+    if (v.end && (!isDate(v.end) || v.end < v.start)) return ['end', 'End is before start'];
+    if (v.decide && (!isDate(v.decide) || v.decide > v.start)) return ['decide', 'Decide before it starts'];
+    if (v.url && !safeUrl(v.url)) return ['url', 'Link must start with https://'];
     return null;
   }
 

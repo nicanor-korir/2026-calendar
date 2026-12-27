@@ -13,7 +13,7 @@ const SHORTLIST_2027 = [
     place: 'Sarit Expo Centre, Nairobi',
     url: 'https://www.africatechsummit.com/',
     confirmed: true,
-    note: 'Founders Day runs the day before, on 9 February.'
+    note: 'Founders Day on 9 Feb'
   },
   {
     id: 'kubecon-eu-2027',
@@ -22,8 +22,8 @@ const SHORTLIST_2027 = [
     place: 'Fira Gran Via, Barcelona',
     url: 'https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/',
     confirmed: true,
-    decide: '2027-02-04', decideWhy: 'standard registration ends',
-    note: 'The call for talks has closed, so this would be as an attendee.'
+    decide: '2027-02-04', decideWhy: 'registration ends',
+    note: 'Talk submissions closed'
   },
   {
     id: 'rise-of-ai-2027',
@@ -32,8 +32,8 @@ const SHORTLIST_2027 = [
     place: 'Logenhaus, Berlin',
     url: 'https://riseof.ai/',
     confirmed: true,
-    decide: '2026-12-31', decideWhy: 'early-bird price ends',
-    note: 'The livestream is free. In-person passes are listed from €899. The organiser’s pages disagree on when early-bird pricing runs.'
+    decide: '2026-12-31', decideWhy: 'early bird ends, check site',
+    note: 'From €899. Free livestream'
   },
   {
     id: 'icra-2027',
@@ -42,7 +42,7 @@ const SHORTLIST_2027 = [
     place: 'COEX, Seoul',
     url: 'https://2027.ieee-icra.org/',
     confirmed: true,
-    note: 'The IEEE robotics conference. Paper submission has closed. Registration opens in early February.'
+    note: 'Robotics research'
   },
   {
     id: 'hello-tomorrow-2027',
@@ -51,8 +51,8 @@ const SHORTLIST_2027 = [
     place: 'NDSM, Amsterdam',
     url: 'https://hello-tomorrow.org/',
     confirmed: true,
-    decide: '2027-01-04', decideWhy: 'startup challenge applications close',
-    note: 'The organiser’s own pages disagree on whether applications are still open. Check first.'
+    decide: '2027-01-04', decideWhy: 'applications close, check site',
+    note: 'Deep tech startups'
   },
   {
     id: 'wearedevelopers-2027',
@@ -61,7 +61,7 @@ const SHORTLIST_2027 = [
     place: 'Messe Berlin',
     url: 'https://www.wearedevelopers.com/world-congress',
     confirmed: true,
-    note: 'Speakers can apply through the organiser’s Sessionize page.'
+    note: 'Speaker applications open'
   },
   {
     id: 'ifa-2027',
@@ -70,7 +70,7 @@ const SHORTLIST_2027 = [
     place: 'Messe Berlin',
     url: 'https://www.ifa-berlin.com/',
     confirmed: true,
-    note: 'Tickets are not on sale yet.'
+    note: 'Consumer tech'
   }
 ];
 
@@ -85,7 +85,7 @@ const WORLD_2027 = [
     place: 'Las Vegas',
     url: 'https://www.ces.tech/',
     confirmed: true,
-    note: 'New consumer hardware and robotics.'
+    note: 'Consumer tech'
   },
   {
     id: 'mwc-2027', status: 'listed',
@@ -94,7 +94,7 @@ const WORLD_2027 = [
     place: 'Fira Gran Via, Barcelona',
     url: 'https://www.mwcbarcelona.com/',
     confirmed: true,
-    note: 'Mobile, networks and connected devices.'
+    note: 'Mobile'
   },
   {
     id: 'gtc-2027', status: 'listed',
@@ -103,7 +103,7 @@ const WORLD_2027 = [
     place: 'San Jose and online',
     url: 'https://www.nvidia.com/gtc/',
     confirmed: true,
-    note: 'AI computing and robotics. You can also attend online.'
+    note: 'AI and robotics. Also online'
   },
   {
     id: 'cloud-next-2027', status: 'listed',
@@ -112,8 +112,8 @@ const WORLD_2027 = [
     place: 'Mandalay Bay, Las Vegas',
     url: 'https://www.googlecloudevents.com/next-vegas',
     confirmed: true,
-    decide: '2027-01-27', decideWhy: 'last day of the $1,099 early-bird price',
-    note: 'Cloud and applied AI on Google’s platform.'
+    decide: '2027-01-27', decideWhy: 'early bird ends',
+    note: 'Cloud and AI'
   },
   {
     id: 'vivatech-2027', status: 'listed',
@@ -122,7 +122,7 @@ const WORLD_2027 = [
     place: 'Paris Expo Porte de Versailles',
     url: 'https://vivatech.com/',
     confirmed: true,
-    note: 'Startups, investors and large companies in Europe.'
+    note: 'Startups'
   },
   {
     id: 'cvpr-2027', status: 'listed',
@@ -131,7 +131,7 @@ const WORLD_2027 = [
     place: 'Seattle',
     url: 'https://cvpr.thecvf.com/Conferences/2027',
     confirmed: true,
-    note: 'Computer vision research.'
+    note: 'Computer vision'
   },
   {
     id: 'icml-2027', status: 'listed',
@@ -140,7 +140,7 @@ const WORLD_2027 = [
     place: 'Riocentro, Rio de Janeiro',
     url: 'https://icml.cc/Conferences/2027',
     confirmed: true,
-    note: 'Machine learning research. Abstracts are due 14 January and papers 22 January.'
+    note: 'Machine learning. Abstracts due 14 Jan, papers 22 Jan'
   },
   {
     id: 'def-con-2027', status: 'listed',
@@ -149,7 +149,7 @@ const WORLD_2027 = [
     place: 'Las Vegas Convention Center',
     url: 'https://defcon.org/',
     confirmed: true,
-    note: 'Hands-on security and hacking.'
+    note: 'Security'
   },
   {
     id: 'web-summit-2027', status: 'listed',
@@ -158,7 +158,7 @@ const WORLD_2027 = [
     place: 'Lisbon',
     url: 'https://websummit.com/',
     confirmed: false,
-    note: 'Startups, investors and press at very large scale.'
+    note: 'Startups'
   },
   {
     id: 'reinvent-2027', status: 'listed',
@@ -167,7 +167,7 @@ const WORLD_2027 = [
     place: 'Las Vegas',
     url: 'https://aws.amazon.com/events/reinvent/',
     confirmed: true,
-    note: 'Cloud and AI on Amazon’s platform.'
+    note: 'Cloud and AI'
   }
 ];
 
