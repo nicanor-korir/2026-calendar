@@ -58,6 +58,13 @@ test('calendar export: exclusive end date, escaping, folding', () => {
   for (const l of ics.split('\r\n')) assert.ok(Buffer.byteLength(l) <= 75, l);
 });
 
+test('Google Calendar link has an exclusive end and leaves out private fields', () => {
+  const u = new URL(C.googleUrl(ev('A & B', '2027-05-12', '2027-05-13', { place: 'Berlin', url: 'https://x.org/', reason: 'secret', cost: '900' })));
+  assert.strictEqual(u.searchParams.get('dates'), '20270512/20270514');
+  assert.strictEqual(u.searchParams.get('text'), 'A & B');
+  assert.doesNotMatch(decodeURIComponent(u.href), /secret|900/);
+});
+
 test('backups are checked before use', () => {
   assert.throws(() => C.parseBackup('{}'));
   assert.throws(() => C.parseBackup('nope'));

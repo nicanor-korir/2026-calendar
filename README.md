@@ -5,7 +5,7 @@ A one-page year planner for the few events worth going to in 2027.
 - **Limit:** you pick how many events you'll go to (4 to start with). When the places are full, you have to give one up to add another.
 - **Reason:** choosing an event asks for one reason to go.
 - **Decide by:** each event you're considering has a decision date, either a real deadline or six weeks before it starts.
-- **Export to calendar:** downloads an `.ics` file with your events and decision dates, with reminders.
+- **Export to calendar:** downloads an `.ics` file with your events and decision dates, with reminders. Events you're going to also have an **Add to Google Calendar** link.
 - **World events:** a separate list of well-known events to browse. They join your plan only if you choose **Consider**.
 - **Looking back:** after an event, record whether you went and whether you'd go again.
 

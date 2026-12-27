@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const day = d => `${+d.slice(8)} ${MONTHS[+d.slice(5, 7) - 1]}`;
+  const day = d => `${+d.slice(8)}\u00a0${MONTHS[+d.slice(5, 7) - 1]}`;
   const range = e => e.start === e.end ? day(e.start)
     : e.start.slice(0, 7) === e.end.slice(0, 7) ? `${+e.start.slice(8)}–${day(e.end)}` : `${day(e.start)} – ${day(e.end)}`;
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -79,9 +79,9 @@
         const col = onLeft ? `1 / ${b.from}` : `${b.to + 1} / ${b.to + 1 + right}`;
         const kind = b.e.status === 'considering' ? 'considering' : 'going';
         const tag = Math.max(left, right) < 3 ? '' :
-          `<span class="tag ${onLeft ? 'left' : ''}" aria-hidden="true" style="grid-column:${col};grid-row:${b.lane + 1}">${esc(b.e.name)}</span>`;
-        return `<button class="bar ${kind}" data-do="edit" data-id="${esc(b.e.id)}" title="${esc(b.e.name)}, ${range(b.e)}"
-          aria-label="${esc(b.e.name)}, ${range(b.e)}, ${kind}. Edit" style="grid-column:${b.from} / ${b.to + 1};grid-row:${b.lane + 1}"></button>${tag}`;
+          `<span class="tag ${onLeft ? 'left' : ''}" aria-hidden="true" data-do="show" data-id="${esc(b.e.id)}" style="grid-column:${col};grid-row:${b.lane + 1}">${esc(b.e.name)}</span>`;
+        return `<button class="bar ${kind}" data-do="show" data-id="${esc(b.e.id)}" title="${esc(b.e.name)}, ${range(b.e)}"
+          aria-label="${esc(b.e.name)}, ${range(b.e)}, ${kind}" style="grid-column:${b.from} / ${b.to + 1};grid-row:${b.lane + 1}"></button>${tag}`;
       }).join('');
       return `<div class="month"><b>${name}</b><div class="days" style="grid-template-rows:repeat(${Math.max(1, lanes.length)},32px)">${cells}${html}</div></div>`;
     }).join('');
@@ -89,6 +89,7 @@
 
   const btn = (act, id, label, cls = '') =>
     `<button class="${cls}" data-do="${act}" data-id="${esc(id)}">${label}</button>`;
+  const anchor = e => `id="e-${esc(e.id)}" tabindex="-1"`;
   const title = e => {
     const url = C.safeUrl(e.url);
     return `<h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(e.name)}</a>` : esc(e.name)}</h3>`;
@@ -102,21 +103,21 @@
 
   function goingCard(e, all, today) {
     const over = e.end < today;
-    return `<article class="item booked">${title(e)}${meta(e)}
+    return `<article class="item booked" ${anchor(e)}>${title(e)}${meta(e)}
       ${e.reason ? `<p class="why">${esc(e.reason)}</p>` : ''}${cautions(e, all)}
       ${e.note ? `<p class="small">${esc(e.note)}</p>` : ''}
       <div class="actions">${over
         ? btn('went', e.id, 'I went') + btn('skipped', e.id, 'I didn’t go')
         : C.TASKS.map(([t, label]) => `<button data-do="task" data-id="${esc(e.id)}" data-task="${t}" aria-pressed="${!!e.tasks[t]}">${label}${e.tasks[t] ? ' done' : ''}</button>`).join('')}
       </div>
-      <div class="actions">${btn('edit', e.id, 'Edit', 'quiet')}${over ? '' : btn('unsure', e.id, 'Move back to considering', 'quiet')}</div>
+      <div class="actions">${btn('edit', e.id, 'Edit', 'quiet')}${over ? '' : `<a class="quiet" href="${esc(C.googleUrl(e))}" target="_blank" rel="noopener">Add to Google Calendar</a>` + btn('unsure', e.id, 'Move back to considering', 'quiet')}</div>
     </article>`;
   }
 
   function maybeCard(e, all, today) {
     const d = C.decision(e);
     const late = d.date < today;
-    return `<article class="item">${title(e)}${meta(e)}
+    return `<article class="item" ${anchor(e)}>${title(e)}${meta(e)}
       ${e.reason ? `<p class="why">${esc(e.reason)}</p>` : ''}${cautions(e, all)}
       <p class="${late ? 'warn' : 'small'}">${late ? 'Was due' : 'Decide by'} ${day(d.date)}${d.why ? `: ${esc(d.why)}` : ''}</p>
       ${e.note ? `<p class="small">${esc(e.note)}</p>` : ''}
@@ -131,7 +132,7 @@
       : a.kind === 'review' ? `Did you go to ${esc(a.event.name)}?` : esc(a.event.name);
     const live = a.kind === 'event' && n < 0;
     const detail = [live ? 'on now' : when, a.kind === 'decide' ? esc(a.why) : esc(a.event.place)].filter(Boolean).join(', ');
-    return `<li><b>${day(a.date)}</b><div>${what}<span class="${n < 0 && !live ? 'late' : ''}">${detail}</span></div></li>`;
+    return `<li><button data-do="show" data-id="${esc(a.id)}"><b>${day(a.date)}</b><div>${what}<span class="${n < 0 && !live ? 'late' : ''}">${detail}</span></div></button></li>`;
   }
 
   // Hide day numbers that an event name would otherwise cut in half
@@ -157,11 +158,17 @@
     $('summary').textContent = (used ? `${plural(used, 'event')} chosen, ` : 'Nothing chosen yet, ') +
       (used > state.limit ? `${used - state.limit} over your limit` : free ? `${plural(free, 'place')} left` : 'no places left') +
       (cost ? `. About €${cost.toLocaleString('en')} in total.` : '.');
+    // The single most useful thing to do now, so it is visible without scrolling
+    const first = C.agenda(all, today)[0];
+    $('soonest').innerHTML = first ? `Next: ${btn('show', first.id,
+      first.kind === 'decide' ? `decide on ${esc(first.event.name)} by ${day(first.date)}`
+      : first.kind === 'review' ? `did you go to ${esc(first.event.name)}?` : `${esc(first.event.name)}, ${range(first.event)}`, 'link')}` : '';
+    $('backup-state').textContent = backupState();
     $('year').innerHTML = yearView(all, today);
     clearUnderNames();
     $('limit').innerHTML = Array.from({ length: 12 }, (_, i) => `<option${i + 1 === state.limit ? ' selected' : ''}>${i + 1}</option>`).join('');
     $('going').innerHTML = going.map(e => goingCard(e, all, today)).join('') +
-      Array.from({ length: free }, (_, i) => `<p class="open">Open place${i ? '' : used ? '. Leaving it empty is fine.' : '. Choose from the events you’re considering, or add your own.'}</p>`).join('');
+      Array.from({ length: free }, (_, i) => `<p class="open">Open place${i || free < 2 ? '' : `<span class="more"> and ${free - 1} more</span>`}${i ? '' : used ? '. Leaving it empty is fine.' : '. Choose from the events you’re considering, or add your own.'}</p>`).join('');
     $('next').innerHTML = C.agenda(all, today).slice(0, 5).map(a => nextRow(a, today)).join('') ||
       '<li class="empty">Nothing to do.</li>';
     $('maybe').innerHTML = maybe.map(e => maybeCard(e, all, today)).join('') ||
@@ -175,7 +182,7 @@
 
     const done = [...by('went'), ...by('skipped')].sort((a, b) => a.start.localeCompare(b.start));
     $('done-section').hidden = !done.length;
-    $('done').innerHTML = done.map(e => `<article class="item">${title(e)}
+    $('done').innerHTML = done.map(e => `<article class="item" ${anchor(e)}>${title(e)}
       <p class="meta">${range(e)}, ${e.status === 'went' ? 'went' : 'didn’t go'}</p>
       ${e.reason ? `<p class="small">You wanted: ${esc(e.reason)}</p>` : ''}
       <label class="small" for="v-${esc(e.id)}">Was it the right call? Would you go again?</label>
@@ -188,7 +195,29 @@
     $('dropped').innerHTML = dropped.map(e => `<div class="item">${title(e)}${meta(e)}<div class="actions">${btn('unsure', e.id, 'Consider again')}</div></div>`).join('');
   }
 
+  // ---- Backups ----
+  const BACKUP = KEY + '-backup';
+  function backupState() {
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem(BACKUP)); } catch { /* treat as never backed up */ }
+    if (!last || !C.isDate(last.date)) return 'Save a backup to keep it or move it to another device.';
+    return `Last backup: ${day(last.date)}. ` + (last.plan === JSON.stringify(state) ? 'It’s up to date.' : 'You’ve made changes since.');
+  }
+  function markBackedUp() {
+    try { localStorage.setItem(BACKUP, JSON.stringify({ date: C.localToday(), plan: JSON.stringify(state) })); } catch { /* storage blocked */ }
+    render();
+  }
+
   // ---- Actions ----
+  function show(id) {
+    const card = $(`e-${id}`);
+    if (!card) return;
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    card.classList.remove('found');
+    void card.offsetWidth; // restart the highlight when the same card is picked twice
+    card.classList.add('found');
+  }
   const isFull = id => C.placesUsed(events().filter(e => e.id !== id)) >= state.limit;
   const fullMessage = () => `All ${plural(state.limit, 'place')} are taken. Move one back to considering first, or raise your limit.`;
 
@@ -196,6 +225,7 @@
     const e = events().find(x => x.id === id);
     if (!e) return;
     const set = (changes, msg) => commit(C.patch(state, id, changes), msg);
+    if (name === 'show') return show(id);
     if (name === 'edit') return openEditor(e, false);
     if (name === 'task') {
       set({ tasks: { ...e.tasks, [el.dataset.task]: !e.tasks[el.dataset.task] } });
@@ -206,7 +236,7 @@
       // A reason is the entry fee: ask for it when it is missing
       if (!e.reason) return openEditor(e, true);
       set({ status: 'going' }, `You’re going to ${e.name}.`);
-      return $('going-h').focus();
+      return show(id);
     }
     const moves = {
       consider: ['considering', `Added ${e.name} to considering.`],
@@ -216,7 +246,7 @@
       skipped: ['skipped', `Marked ${e.name} as not attended.`],
       reopen: ['going', null]
     };
-    if (moves[name]) { set({ status: moves[name][0] }, moves[name][1]); $('maybe-h').focus({ preventScroll: true }); }
+    if (moves[name]) { set({ status: moves[name][0] }, moves[name][1]); (name === 'consider' ? $('world-h') : $('maybe-h')).focus({ preventScroll: true }); }
   }
 
   function openEditor(e, committing) {
@@ -224,6 +254,7 @@
     $('form').reset();
     showError(null);
     if (e) for (const f of C.FIELDS) $('form').elements[f].value = e[f] ?? '';
+    $('f-end').min = e?.start || `${C.YEAR}-01-01`;
     $('editor-h').textContent = committing ? `Going to ${e.name}` : e ? 'Edit event' : 'Add event';
     $('save').textContent = committing ? 'I’m going' : 'Save';
     $('editor').showModal();
@@ -251,8 +282,17 @@
     if ('decide' in changes) changes.decideWhy = '';
     if (committing) changes.status = 'going';
     $('editor').close();
-    commit(C.patch(state, id || `own-${Date.now().toString(36)}`, changes),
+    const saved = id || `own-${Date.now().toString(36)}`;
+    commit(C.patch(state, saved, changes),
       committing ? `You’re going to ${values.name}.` : id ? 'Saved.' : `Added ${values.name} to considering.`);
+    show(saved);
+  });
+
+  // Most events you add start and end close together: follow the first day
+  $('f-start').addEventListener('change', () => {
+    const start = $('f-start').value, end = $('f-end');
+    end.min = start || `${C.YEAR}-01-01`;
+    if (start && (!end.value || end.value < start)) end.value = start;
   });
 
   function download(name, type, text) {
@@ -281,13 +321,17 @@
     download('2027-plan.ics', 'text/calendar', C.toICS(live));
     toast('Downloaded. Open the file to add your events and decision dates to your calendar.');
   };
-  $('backup').onclick = () => download('2027-plan-backup.json', 'application/json', JSON.stringify(state, null, 2));
+  $('backup').onclick = () => {
+    download('2027-plan-backup.json', 'application/json', JSON.stringify(state, null, 2));
+    markBackedUp();
+    toast('Backup downloaded.');
+  };
   $('restore').onclick = () => $('file').click();
   $('file').onchange = async ev => {
     const file = ev.target.files[0];
     ev.target.value = '';
     if (!file) return;
-    try { commit(C.parseBackup(await file.text()), 'Backup restored.'); }
+    try { commit(C.parseBackup(await file.text()), 'Backup restored.'); markBackedUp(); }
     catch { toast('That file isn’t a 2027 plan backup. Your plan is unchanged.'); }
   };
   // Keep two open tabs in step

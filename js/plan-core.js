@@ -139,8 +139,18 @@ const PlanCore = (() => {
     return lines.map(fold).join('\r\n') + '\r\n';
   }
 
+  // Opens Google Calendar with the event filled in; nothing is saved until
+  // the person confirms there. Leaves out the private reason and cost.
+  function googleUrl(e) {
+    const compact = d => d.replace(/-/g, '');
+    const q = new URLSearchParams({ action: 'TEMPLATE', text: e.name, dates: `${compact(e.start)}/${compact(addDays(e.end, 1))}` });
+    if (e.place) q.set('location', e.place);
+    if (safeUrl(e.url)) q.set('details', safeUrl(e.url));
+    return `https://calendar.google.com/calendar/render?${q}`;
+  }
+
   return { YEAR, TASKS, FIELDS, toMs, isDate, addDays, daysBetween, localToday, emptyState, resolve, patch,
-    placesUsed, overlaps, decision, agenda, validate, safeUrl, parseBackup, toICS };
+    placesUsed, overlaps, decision, agenda, validate, safeUrl, parseBackup, toICS, googleUrl };
 })();
 
 if (typeof module !== 'undefined') module.exports = PlanCore;
