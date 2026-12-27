@@ -1,207 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 Tech Events Calendar | Nicanor's Competition Roadmap</title>
-    <meta name="description" content="Your curated 2026 calendar for tech conferences, hackathons, competitions, and academic CFPs. Berlin events, AI conferences, and more.">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <style>
-        .landing-container {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            text-align: center;
-        }
-        .landing-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 700;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-        }
-        .landing-subtitle {
-            color: var(--text-secondary);
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin-bottom: 3rem;
-        }
-        .landing-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            max-width: 1000px;
-            width: 100%;
-        }
-        .landing-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 2rem;
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .landing-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--gradient-primary);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-        .landing-card:hover {
-            border-color: var(--accent-primary);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px -15px rgba(0, 212, 170, 0.2);
-        }
-        .landing-card:hover::before {
-            transform: scaleX(1);
-        }
-        .landing-card-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        .landing-card-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        .landing-card-desc {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-        }
-        .landing-card-count {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background: rgba(0, 212, 170, 0.1);
-            border: 1px solid rgba(0, 212, 170, 0.3);
-            border-radius: 50px;
-            font-size: 0.85rem;
-            color: var(--accent-primary);
-        }
-        .landing-card:nth-child(2) .landing-card-count {
-            background: rgba(0, 212, 170, 0.1);
-            border-color: rgba(0, 212, 170, 0.3);
-            color: var(--accent-primary);
-        }
-        .landing-card:nth-child(3) .landing-card-count {
-            background: rgba(124, 58, 237, 0.1);
-            border-color: rgba(124, 58, 237, 0.3);
-            color: var(--accent-secondary);
-        }
-        .landing-card:nth-child(4) .landing-card-count {
-            background: rgba(245, 158, 11, 0.1);
-            border-color: rgba(245, 158, 11, 0.3);
-            color: var(--accent-tertiary);
-        }
-        .landing-card:nth-child(5) .landing-card-count {
-            background: rgba(236, 72, 153, 0.1);
-            border-color: rgba(236, 72, 153, 0.3);
-            color: #ec4899;
-        }
-        .landing-card.all-events {
-            grid-column: 1 / -1;
-            background: linear-gradient(135deg, rgba(0, 212, 170, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
-        }
-        .landing-card.my-events {
-            grid-column: 1 / -1;
-            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05) 0%, rgba(245, 158, 11, 0.05) 100%);
-        }
-        .my-events-empty {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            font-style: italic;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 plan</title>
+  <meta name="description" content="A small year planner for the few events worth going to in 2027.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/planner.css">
 </head>
 <body>
-    <div class="bg-animation"></div>
+  <header class="top">
+    <div>
+      <h1>2027</h1>
+      <p id="summary"></p>
+    </div>
+    <div class="actions">
+      <button class="primary" id="add">Add event</button>
+      <button id="ics">Export to calendar</button>
+    </div>
+  </header>
 
-    <div class="landing-container">
-        <div class="header-badge">
-            <span>🚀</span>
-            <span>2026 Competition Season</span>
+  <main>
+    <section aria-labelledby="year-h">
+      <h2 id="year-h" class="sr">Year view</h2>
+      <div id="year"></div>
+      <p class="key"><span class="going">Going</span><span class="considering">Considering</span><span class="weekend">Weekend</span></p>
+    </section>
+
+    <div class="cols">
+      <section aria-labelledby="going-h">
+        <div class="head">
+          <h2 id="going-h" tabindex="-1">Going</h2>
+          <label>Most events this year
+            <select id="limit"></select>
+          </label>
         </div>
+        <div id="going"></div>
+      </section>
 
-        <h1 class="landing-title">2026 Tech Events Calendar</h1>
-        <p class="landing-subtitle">Your curated roadmap to impactful AI, Robotics & Startup events. Conferences, hackathons, and academic deadlines all in one place.</p>
-
-        <div class="landing-cards">
-            <a href="all.html" class="landing-card all-events">
-                <div class="landing-card-icon">🌐</div>
-                <h2 class="landing-card-title">All Events</h2>
-                <p class="landing-card-desc">Browse everything in one place. Conferences, hackathons, and CFPs combined.</p>
-                <span class="landing-card-count" id="all-count">48 events</span>
-            </a>
-
-            <a href="events.html" class="landing-card">
-                <div class="landing-card-icon">🎯</div>
-                <h2 class="landing-card-title">Conferences & Events</h2>
-                <p class="landing-card-desc">Tech conferences, summits, and expos. Berlin events, AI conferences, DevOps gatherings, and more.</p>
-                <span class="landing-card-count">32 events</span>
-            </a>
-
-            <a href="hackathons.html" class="landing-card">
-                <div class="landing-card-icon">💻</div>
-                <h2 class="landing-card-title">Hackathons & Competitions</h2>
-                <p class="landing-card-desc">Compete to win prizes, build startups, and gain experience. AI hackathons, startup competitions, and challenges.</p>
-                <span class="landing-card-count">10 events</span>
-            </a>
-
-            <a href="cfp.html" class="landing-card">
-                <div class="landing-card-icon">📄</div>
-                <h2 class="landing-card-title">Call for Papers</h2>
-                <p class="landing-card-desc">Academic conference submission deadlines. ICML, NeurIPS, CVPR, ECCV, ICRA, and more top venues.</p>
-                <span class="landing-card-count">6 CFPs</span>
-            </a>
-
-            <a href="my-events.html" class="landing-card my-events">
-                <div class="landing-card-icon">⭐</div>
-                <h2 class="landing-card-title">My Events</h2>
-                <p class="landing-card-desc">Your saved events and competitions. Track what you're attending across all categories.</p>
-                <span class="landing-card-count" id="my-events-count">0 saved</span>
-            </a>
-        </div>
+      <section aria-labelledby="next-h">
+        <div class="head"><h2 id="next-h">Coming up</h2></div>
+        <ol id="next"></ol>
+      </section>
     </div>
 
-    <footer class="footer">
-        <p>Built with 💚 for the 2026 competition season</p>
-        <p><a href="https://github.com/nicanorhopkins">GitHub</a></p>
-    </footer>
+    <section aria-labelledby="maybe-h">
+      <div class="head"><h2 id="maybe-h" tabindex="-1">Considering</h2></div>
+      <div id="maybe"></div>
+    </section>
 
-    <script>
-        // Update My Events count from localStorage
-        document.addEventListener('DOMContentLoaded', () => {
-            const STORAGE_KEY = 'techCalendar2026_savedEvents';
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                const savedEvents = saved ? JSON.parse(saved) : [];
-                const count = savedEvents.length;
-                const countEl = document.getElementById('my-events-count');
-                if (countEl) {
-                    countEl.textContent = count === 0 ? 'No saved events' :
-                                          count === 1 ? '1 saved' :
-                                          `${count} saved`;
-                }
-            } catch (e) {
-                console.error('Error reading saved events:', e);
-            }
-        });
-    </script>
+    <section aria-labelledby="done-h" id="done-section" hidden>
+      <div class="head"><h2 id="done-h">Looking back</h2></div>
+      <div id="done"></div>
+    </section>
+
+    <details id="dropped-section" hidden>
+      <summary></summary>
+      <div id="dropped"></div>
+    </details>
+  </main>
+
+  <footer>
+    <p>Your plan is saved in this browser only. Save a backup to keep it or move it to another device.</p>
+    <p class="actions">
+      <button id="backup">Save backup</button>
+      <button id="restore">Restore backup</button>
+      <a href="2026/index.html">2026 calendar</a>
+    </p>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </footer>
+
+  <dialog id="editor" aria-labelledby="editor-h">
+    <form id="form" novalidate>
+      <h2 id="editor-h">Add event</h2>
+      <p id="error" role="alert"></p>
+      <label>Name <input name="name" id="f-name" maxlength="120" autocomplete="off"></label>
+      <div class="pair">
+        <label>First day <input type="date" name="start" id="f-start" min="2027-01-01" max="2027-12-31"></label>
+        <label>Last day <input type="date" name="end" id="f-end" min="2027-01-01"></label>
+      </div>
+      <label>Why go? <textarea name="reason" id="f-reason" rows="2" maxlength="500" placeholder="The one thing you want to come home with"></textarea></label>
+      <div class="pair">
+        <label>Place <input name="place" id="f-place" maxlength="120" autocomplete="off"></label>
+        <label>Cost in € <input name="cost" id="f-cost" type="number" min="0" step="1" inputmode="numeric"></label>
+      </div>
+      <div class="pair">
+        <label>Decide by <input type="date" name="decide" id="f-decide"></label>
+        <label>Link <input type="url" name="url" id="f-url" placeholder="https://"></label>
+      </div>
+      <label>Notes <textarea name="note" id="f-note" rows="2" maxlength="1000"></textarea></label>
+      <div class="actions end">
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary" id="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="js/events-2027.js"></script>
+  <script src="js/plan-core.js"></script>
+  <script src="js/planner.js"></script>
 </body>
 </html>
