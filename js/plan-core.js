@@ -3,7 +3,7 @@ const PlanCore = (() => {
   const DAY = 864e5;
   const YEAR = 2027;
   const DEFAULT_LIMIT = 4;
-  const STATUSES = ['considering', 'going', 'went', 'skipped', 'dropped'];
+  const STATUSES = ['listed', 'considering', 'going', 'went', 'skipped', 'dropped'];
   const TASKS = [['ticket', 'Ticket'], ['travel', 'Travel'], ['stay', 'Stay'], ['timeoff', 'Time off']];
   const FIELDS = ['name', 'start', 'end', 'place', 'url', 'decide', 'reason', 'cost', 'note'];
 

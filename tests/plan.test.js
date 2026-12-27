@@ -1,16 +1,26 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const C = require('../js/plan-core.js');
-const { SHORTLIST_2027 } = require('../js/events-2027.js');
+const { SHORTLIST_2027, WORLD_2027 } = require('../js/events-2027.js');
 
 const ev = (id, start, end, extra) => ({ id, name: id, start, end, confirmed: true, ...extra });
 
 test('every shortlist entry is valid and ids are unique', () => {
-  for (const e of SHORTLIST_2027) {
+  const all = [...SHORTLIST_2027, ...WORLD_2027];
+  for (const e of all) {
     assert.strictEqual(C.validate(e), null, e.id);
     assert.strictEqual(typeof e.confirmed, 'boolean', e.id);
   }
-  assert.strictEqual(new Set(SHORTLIST_2027.map(e => e.id)).size, SHORTLIST_2027.length);
+  assert.strictEqual(new Set(all.map(e => e.id)).size, all.length);
+});
+
+test('world events stay out of the plan until considered', () => {
+  const listed = C.resolve(WORLD_2027, C.emptyState());
+  assert.ok(listed.every(e => e.status === 'listed'));
+  assert.deepStrictEqual(C.agenda(listed, '2026-12-27'), []);
+  assert.doesNotMatch(C.toICS(listed), /BEGIN:VEVENT/);
+  const picked = C.resolve(WORLD_2027, C.patch(C.emptyState(), 'ces-2027', { status: 'considering' }));
+  assert.deepStrictEqual(C.agenda(picked, '2026-12-27').map(a => a.id), ['ces-2027']);
 });
 
 test('a corrected shortlist date reaches an existing plan, but your own edit wins', () => {

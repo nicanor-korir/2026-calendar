@@ -46,7 +46,7 @@
     toastTimer = setTimeout(() => { box.textContent = ''; }, 8000);
   }
 
-  const events = () => C.resolve(SHORTLIST_2027, state);
+  const events = () => C.resolve([...SHORTLIST_2027, ...WORLD_2027], state);
 
   // ---- Views ----
   function yearView(all, today) {
@@ -167,6 +167,12 @@
     $('maybe').innerHTML = maybe.map(e => maybeCard(e, all, today)).join('') ||
       '<p class="empty">Nothing to weigh up. Add an event when you hear of one worth the trip.</p>';
 
+    const world = by('listed').filter(e => e.end >= today);
+    $('world-section').hidden = !world.length;
+    $('world').innerHTML = world.map(e => `<li><b>${range(e)}</b>
+      <div>${title(e)}<p class="meta">${esc(e.place)}</p><p class="small">${esc(e.note)}</p>${cautions(e, all)}</div>
+      <button data-do="consider" data-id="${esc(e.id)}" aria-label="Consider ${esc(e.name)}">Consider</button></li>`).join('');
+
     const done = [...by('went'), ...by('skipped')].sort((a, b) => a.start.localeCompare(b.start));
     $('done-section').hidden = !done.length;
     $('done').innerHTML = done.map(e => `<article class="item">${title(e)}
@@ -203,6 +209,7 @@
       return $('going-h').focus();
     }
     const moves = {
+      consider: ['considering', `Added ${e.name} to considering.`],
       unsure: ['considering', `${e.name} is back under considering.`],
       drop: ['dropped', `Dropped ${e.name}.`],
       went: ['went', `Marked ${e.name} as attended.`],

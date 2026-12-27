@@ -83,6 +83,12 @@ h2:focus { outline: none; }
 #next span { display: block; font-size: 15px; color: var(--soft); }
 #next .late { color: var(--alert); font-weight: 600; }
 
+.intro { color: var(--soft); margin-bottom: 12px; }
+#world { list-style: none; margin: 0; padding: 0; }
+#world li { display: grid; grid-template-columns: 8em minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 14px; border-top: 1px solid var(--line); }
+#world .small { font-size: 15px; color: var(--soft); }
+#world .warn { font-size: 15px; font-weight: 600; color: var(--alert); }
+
 details { margin-top: 40px; }
 summary { cursor: pointer; font-weight: 600; min-height: 44px; }
 footer { margin-top: 56px; padding-block: 24px 96px; font-size: 15px; color: var(--soft); }
@@ -106,6 +112,8 @@ input, textarea { width: 100%; min-height: 44px; padding: 9px 11px; font-size: 1
 @media (max-width: 800px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
   .days i { font-size: 0; }
+  #world li { grid-template-columns: minmax(0, 1fr) auto; }
+  #world b { grid-column: 1 / -1; }
   .days .tag { font-size: 13px; padding-inline: 3px; margin-inline: 2px; }
   .month { grid-template-columns: 2.5em minmax(0, 1fr); }
 }

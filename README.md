@@ -6,6 +6,7 @@ A one-page year planner for the few events worth going to in 2027.
 - **Reason:** choosing an event asks for one reason to go.
 - **Decide by:** each event you're considering has a decision date, either a real deadline or six weeks before it starts.
 - **Export to calendar:** downloads an `.ics` file with your events and decision dates, with reminders.
+- **World events:** a separate list of well-known events to browse. They join your plan only if you choose **Consider**.
 - **Looking back:** after an event, record whether you went and whether you'd go again.
 
 Your choices are saved in your browser, not in this public repository. Use **Save backup** before clearing browser data or switching device.
